@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="mainnav.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Donation Page with Navbar, Sidebar & Gallery</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+
+
+    /* Container below Navbar */
+    .container {
+      display: flex;
+      min-height: calc(100vh - 60px);
+      margin-top: 60px; /* navbar height */
+    }
+
+    /* Sidebar */
+    aside.sidebar {
+      width: 250px;
+      background-color: #f5f5f5;
+      padding: 20px;
+      overflow-y: auto;
+      position: fixed;
+      top: 60px; /* below navbar */
+      left: 0;
+      bottom: 0;
+    }
+
+    aside.sidebar h2 {
+      margin-bottom: 15px;
+    }
+
+    aside.sidebar ul {
+      list-style: none;
+    }
+
+    aside.sidebar ul li {
+      padding: 10px 0;
+      border-bottom: 1px solid #ccc;
+      cursor: pointer;
+    }
+
+    aside.sidebar ul li:hover {
+      color: #007BFF;
+    }
+
+    /* Main Content */
+    main.content {
+      flex: 1;
+      margin-left: 250px; /* sidebar width */
+      padding: 20px;
+      overflow-y: auto;
+      max-height: calc(100vh - 60px);
+    }
+
+    /* Image Grid */
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .image-card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .image-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      object-position: 50% 25%; /* အပေါ် 3/4 ပုံ focus */
+      transition: transform 0.3s ease;
+    }
+
+    .image-card img:hover {
+      transform: scale(1.05);
+    }
+
+    .image-card h3 {
+      margin: 10px;
+    }
+
+    .image-card p {
+      margin: 0 10px 10px;
+      flex-grow: 1;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      padding: 10px;
+    }
+
+    button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .see-more {
+      background-color: #6c757d;
+      color: white;
+    }
+
+    .donate {
+      background-color: #28a745;
+      color: white;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .image-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      /* Sidebar on top */
+      .container {
+        flex-direction: column;
+        margin-top: 0;
+      }
+
+      aside.sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        max-height: none;
+        top: 0;
+        left: 0;
+        overflow: visible;
+        border-bottom: 1px solid #ccc;
+      }
+
+      main.content {
+        margin-left: 0;
+        max-height: none;
+      }
+
+      .image-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav.navbar {
+        position: relative;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+        <div class="logo-container">
+            <div class="logo-placeholder">
+                <img src="foundation.jpg" alt="Logo"  width ="45px" height="45px">
+            </div>
+            <div class="logo-text" style="color: #ff6b35;">HlamLatt</div>
+        </div>
+
+        <div class="nav-right">
+            <div class="coin-container">
+                <div class="coin-icon">
+                    <img src="coin.png" width="20px" height="20px">
+                </div>
+                <div class="coin-amount">500,000</div>
+            </div>
+
+            <div class="nav-actions">
+                <a href="#" class="nav-btn donate-btn">Donate</a>
+                <a href="#" class="nav-btn request-btn">Request</a>
+                
+                <!-- Desktop Hamburger Menu Trigger -->
+                <div class="desktop-hamburger" id="desktopHamburger">
+                    <span>Menu</span>
+                    <div class="desktop-hamburger-icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Hamburger Menu Trigger -->
+            <div class="mobile-hamburger" id="mobileHamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        
+        <!-- Desktop Dropdown Menu -->
+        <div class="desktop-dropdown" id="desktopDropdown">
+            <a href="#" class="desktop-dropdown-link">
+                <i class="icon-user"></i> My Account
+            </a>
+            <a href="#" class="desktop-dropdown-link">
+                <i class="icon-content"></i> Content Now
+            </a>
+            <a href="#" class="desktop-dropdown-link">
+                <i class="icon-stats"></i> Dashboard
+            </a>
+            <a href="#" class="desktop-dropdown-link">
+                <i class="icon-heart"></i> Favorites
+            </a>
+            <div class="desktop-dropdown-separator"></div>
+            <a href="#" class="desktop-dropdown-link">
+                <i class="icon-help"></i> FAQ
+            </a>
+            <a href="#" class="desktop-dropdown-link">
+                <i class="icon-settings"></i> Settings
+            </a>
+            <div class="desktop-dropdown-separator"></div>
+            <a href="#" class="desktop-dropdown-link">
+                <i class="icon-logout"></i> Logout
+            </a>
+        </div>
+    </nav>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="coin-container">
+            <div class="coin-icon"></div>
+            <div class="coin-amount">1,250</div>
+        </div>
+        <div class="mobile-nav-actions">
+            <a href="#" class="nav-btn donate-btn" style="display: block; text-align: center;">Donate</a>
+            <a href="#" class="nav-btn request-btn" style="display: block; text-align: center;">Request</a>
+        </div>
+
+        <div class="mobile-nav-links">
+            <a href="#" class="mobile-nav-link">
+                <i class="icon-user"></i> My Account
+            </a>
+            <a href="#" class="mobile-nav-link">
+                <i class="icon-content"></i> Content Now
+            </a>
+            <a href="#" class="mobile-nav-link">
+                <i class="icon-stats"></i> Dashboard
+            </a>
+            <a href="#" class="mobile-nav-link">
+                <i class="icon-heart"></i> Favorites
+            </a>
+            <div class="mobile-nav-separator"></div>
+            <a href="#" class="mobile-nav-link">
+                <i class="icon-help"></i> FAQ
+            </a>
+            <a href="#" class="mobile-nav-link">
+                <i class="icon-settings"></i> Settings
+            </a>
+            <div class="mobile-nav-separator"></div>
+            <a href="#" class="mobile-nav-link">
+                <i class="icon-logout"></i> Logout
+            </a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbar = document.querySelector('.navbar');
+            const desktopHamburger = document.getElementById('desktopHamburger');
+            const desktopDropdown = document.getElementById('desktopDropdown');
+            const mobileHamburger = document.getElementById('mobileHamburger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('overlay');
+            
+            // Sticky Navbar Effect
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Desktop Hamburger Menu Toggle
+            desktopHamburger.addEventListener('click', function(e) {
+                e.stopPropagation();
+                desktopDropdown.classList.toggle('open');
+            });
+
+            // Close desktop dropdown when clicking elsewhere
+            document.addEventListener('click', function() {
+                desktopDropdown.classList.remove('open');
+            });
+
+            // Prevent dropdown from closing when clicking inside it
+            desktopDropdown.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+
+            // Mobile Hamburger Menu Toggle
+            mobileHamburger.addEventListener('click', function() {
+                this.classList.toggle('open');
+                mobileMenu.classList.toggle('open');
+                overlay.classList.toggle('active');
+                
+                // Toggle body scroll when menu is open
+                if (mobileMenu.classList.contains('open')) {
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    document.body.style.overflow = 'auto';
+                }
+            });
+
+            // Close menu when clicking overlay
+            overlay.addEventListener('click', function() {
+                mobileHamburger.classList.remove('open');
+                mobileMenu.classList.remove('open');
+                this.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+
+            // Close menu when clicking a link (optional)
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileHamburger.classList.remove('open');
+                    mobileMenu.classList.remove('open');
+                    overlay.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                });
+            });
+        });
+    </script>
+
+  <div class="container">
+    <aside class="sidebar">
+      <h2>Categories</h2>
+      <ul>
+        <li>Education</li>
+        <li>Healthcare</li>
+        <li>Disaster Relief</li>
+        <li>Animal Welfare</li>
+        <li>Environment</li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="image-grid">
+        <div class="image-card">
+          <img src="https://via.placeholder.com/300x200" alt="Image 1" />
+          <h3>Title 1</h3>
+          <p>Description for image 1.</p>
+          <div class="btn-group">
+            <button class="see-more">See More</button>
+            <button class="donate">Donate</button>
+          </div>
+        </div>
+        <div class="image-card">
+          <img src="https://via.placeholder.com/300x200" alt="Image 2" />
+          <h3>Title 2</h3>
+          <p>Description for image 2.</p>
+          <div class="btn-group">
+            <button class="see-more">See More</button>
+            <button class="donate">Donate</button>
+          </div>
+        </div>
+        <div class="image-card">
+          <img src="https://via.placeholder.com/300x200" alt="Image 3" />
+          <h3>Title 3</h3>
+          <p>Description for image 3.</p>
+          <div class="btn-group">
+            <button class="see-more">See More</button>
+            <button class="donate">Donate</button>
+          </div>
+        </div>
+        <div class="image-card">
+          <img src="https://via.placeholder.com/300x200" alt="Image 4" />
+          <h3>Title 4</h3>
+          <p>Description for image 4.</p>
+          <div class="btn-group">
+            <button class="see-more">See More</button>
+            <button class="donate">Donate</button>
+          </div>
+        </div>
+        <div class="image-card">
+          <img src="https://via.placeholder.com/300x200" alt="Image 5" />
+          <h3>Title 5</h3>
+          <p>Description for image 5.</p>
+          <div class="btn-group">
+            <button class="see-more">See More</button>
+            <button class="donate">Donate</button>
+          </div>
+        </div>
+        <div class="image-card">
+          <img src="https://via.placeholder.com/300x200" alt="Image 6" />
+          <h3>Title 6</h3>
+          <p>Description for image 6.</p>
+          <div class="btn-group">
+            <button class="see-more">See More</button>
+            <button class="donate">Donate</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
